@@ -44,5 +44,32 @@ I started with a Raspberry Pi 4 2MB, so these instructions will be tailored to t
      under normal circumstances. I admit to laziness here since this is kiosk rather than a multi-user
      environment. Don't be like me.
 8. Then: `systemctl daemon-reload`, `systemctl enable pcokiosk.service`
-9. To hide the cursor I used this theme: https://github.com/gysi/ubuntu-invis-cursor-theme
-10. Edit `/etc/apt/apt.conf.d/50unattended-upgrades` to enable at least security updates. Configure to automatically restart at 02:00, or whatever time makes sense.
+9. Edit `/etc/apt/apt.conf.d/50unattended-upgrades` to enable at least security updates. Configure to automatically restart at 02:00, or whatever time makes sense.
+10. If you need to pre-set wifi credentials you can add a file in `/etc/NetworkManager/system-connections`. For example, `Sample.nmconnection`:
+   ```
+   [connection]
+   id=Sample
+   uuid=7a47e4ee-1da0-43d6-b71e-b9490d1ad138
+   type=wifi
+   interface-name=wlan0
+   
+   [wifi]
+   mode=infrastructure
+   ssid=Sample
+   
+   [wifi-security]
+   auth-alg=open
+   key-mgmt=wpa-psk
+   psk=MySamplePassword
+   
+   [ipv4]
+   method=auto
+   
+   [ipv6]
+   addr-gen-mode=default
+   method=auto
+   
+   [proxy]
+   ```
+   Then `nmcli connection reload` and make sure it's listed in `nmcli -f NAME,UUID,FILENAME connection`.
+10. When you're all done, **make a backup**. [Mac instructions here](https://computers.tutsplus.com/articles/how-to-clone-raspberry-pi-sd-cards-using-the-command-line-in-os-x--mac-59911).
