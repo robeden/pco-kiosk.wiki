@@ -72,4 +72,5 @@ I started with a Raspberry Pi 4 2MB, so these instructions will be tailored to t
    [proxy]
    ```
    Then `nmcli connection reload` and make sure it's listed in `nmcli -f NAME,UUID,FILENAME connection`.
-10. When you're all done, **make a backup**. [Mac instructions here](https://computers.tutsplus.com/articles/how-to-clone-raspberry-pi-sd-cards-using-the-command-line-in-os-x--mac-59911).
+
+11. When you're all done, **make a backup**. [Mac instructions here](https://computers.tutsplus.com/articles/how-to-clone-raspberry-pi-sd-cards-using-the-command-line-in-os-x--mac-59911).
